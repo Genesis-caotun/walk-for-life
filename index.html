@@ -266,6 +266,18 @@
 #plans .gift-showcase figcaption{margin-top:10px;}
 }
 </style>
+<style>
+.wfl-share-bar{background:#edf3ef;color:#174c46;padding:18px 24px;border-bottom:1px solid #d6e2da}
+.wfl-share-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.wfl-share-inner strong{font-size:18px;display:block}.wfl-share-inner span{display:block;font-size:14px;margin-top:4px}
+.wfl-share-actions{display:flex;gap:8px;flex-wrap:wrap}
+.wfl-share-actions button,.wfl-share-actions a{font:inherit;font-size:15px;font-weight:700;cursor:pointer;min-height:44px;padding:10px 16px;border-radius:24px;border:1px solid #174c46;background:white;color:#174c46;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.wfl-share-actions #wfl-share-button{background:#174c46;color:white}
+.wfl-share-actions :focus-visible{outline:3px solid #d98c3f;outline-offset:3px}
+#wfl-share-status{max-width:1200px;margin:8px auto 0;font-size:14px}#wfl-share-status:empty{display:none}
+#wfl-share-fallback{max-width:1200px;margin:12px auto 0}#wfl-share-text{display:block;width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:1px solid #9bac9f;border-radius:10px}
+@media(max-width:600px){.wfl-share-bar{padding:14px 16px}.wfl-share-actions{width:100%}.wfl-share-actions button,.wfl-share-actions a{flex:1;padding:10px 8px;font-size:14px}}
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -288,6 +300,19 @@
   </header>
 
   <main id="top">
+    <aside class="wfl-share-bar" aria-label="分享活動">
+      <div class="wfl-share-inner">
+        <div><strong>分享活動，邀朋友一起與植同行</strong><span>把日常的每一步，變成支持植物人家庭的力量。</span></div>
+        <div class="wfl-share-actions">
+          <button type="button" id="wfl-share-button">分享活動</button>
+          <a href="https://line.me/R/share?text=%F0%9F%8C%BF%20%E4%B8%80%E8%B5%B7%E7%82%BA%E6%A4%8D%E7%89%A9%E4%BA%BA%E5%AE%B6%E5%BA%AD%E5%A4%9A%E8%B5%B0%E4%B8%80%E6%AD%A5%EF%BC%81%0AWalk%20for%20Life%EF%BD%9C%E8%88%87%E6%A4%8D%E5%90%8C%E8%A1%8C%0A%E4%B8%8D%E9%99%90%E5%9C%B0%E9%BB%9E%EF%BC%8C%E7%B4%AF%E7%A9%8D%E8%B5%B0%203%20%E5%85%AC%E9%87%8C%EF%BC%8C%E6%88%96%E5%96%AE%E6%97%A5%E5%AE%8C%E6%88%90%208%2C000%20%E6%AD%A5%EF%BC%8C%E5%B0%B1%E8%83%BD%E9%9F%BF%E6%87%89%E5%85%AC%E7%9B%8A%E5%81%A5%E8%B5%B0%E3%80%82%0A%E5%A0%B1%E5%90%8D%E6%96%B9%E6%A1%88%20300%20%E5%85%83%EF%BC%8F600%20%E5%85%83%EF%BC%8C%E9%82%80%E4%BD%A0%E4%B8%80%E8%B5%B7%E5%8F%83%E5%8A%A0%EF%BC%81%0A%E5%A0%B1%E5%90%8D%E8%87%B3%202027%2F2%2F23%EF%BC%8C%E5%AE%8C%E8%B3%BD%E4%B8%8A%E5%82%B3%E8%87%B3%202027%2F2%2F28%E3%80%82%0Ahttps%3A%2F%2Fgenesis-caotun.github.io%2Fwalk-for-life%2F" target="_blank" rel="noopener noreferrer">LINE 分享</a>
+          <button type="button" id="wfl-copy-button">複製文字與連結</button>
+        </div>
+      </div>
+      <p id="wfl-share-status" role="status" aria-live="polite"></p>
+      <div id="wfl-share-fallback" hidden><label for="wfl-share-text">活動分享文字</label><textarea id="wfl-share-text" readonly rows="7"></textarea></div>
+    </aside>
+
     <section class="hero">
       <div class="hero-overlay"></div>
 
@@ -1045,6 +1070,7 @@
 <script src="wfl-update-v3.js?v=20261112-split-deadlines-v2"></script>
 <script src="payment-simple-v2.js?v=20261030"></script>
 <script src="family-registration-v1.js?v=20261106"></script>
+<script src="activity-share-v1.js"></script>
 </body>
 </html>
 
